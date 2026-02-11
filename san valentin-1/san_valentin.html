@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para Liss 💘</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Georgia', serif;
+  text-align: center;
+  background: #f5efe6;
+  color: #333;
+  overflow-x: hidden;
+  transition: background 1.5s ease;
+}
+
+.seccion {
+  display: none;
+  padding: 40px;
+  animation: fadeIn 1.5s ease forwards;
+}
+
+.activa {
+  display: block;
+}
+
+img {
+  width: 280px;
+  border-radius: 15px;
+  margin: 20px 0;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+button {
+  padding: 12px 25px;
+  font-size: 16px;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  background: #d4a373;
+  color: white;
+  margin-top: 20px;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #b5835a;
+  transform: scale(1.05);
+}
+
+@keyframes fadeIn {
+  from {opacity:0;}
+  to {opacity:1;}
+}
+
+.corazon {
+  position: fixed;
+  top: -10px;
+  color: #ff4d6d;
+  font-size: 20px;
+  animation: caer 5s linear infinite;
+}
+
+@keyframes caer {
+  to {transform: translateY(100vh);}
+}
+
+.brillo {
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+  from {text-shadow: 0 0 5px #ff8fab;}
+  to {text-shadow: 0 0 20px #ff4d6d;}
+}
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+  <source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Pantalla 1 -->
+<div class="seccion activa" id="sec1">
+  <h2>A veces todo comienza sin que lo planeemos…</h2>
+  <button onclick="siguiente('sec2')">Quiero contarte algo</button>
+</div>
+
+<!-- Pantalla 2 -->
+<div class="seccion" id="sec2">
+  <img src="foto1.jpg">
+  <p><strong>7 de agosto de 2025</strong><br>
+  Ese día iba pensando en clases…<br>
+  pero terminé pensando en ti.</p>
+  <button onclick="siguiente('sec3')">Siguiente</button>
+</div>
+
+<!-- Pantalla 3 -->
+<div class="seccion" id="sec3">
+  <img src="foto2.jpg">
+  <p>No sabía que ese día iba a conocer<br>
+  a la persona que me iba a hacer tan feliz.</p>
+  <button onclick="siguiente('sec4')">Siguiente</button>
+</div>
+
+<!-- Pantalla 4 -->
+<div class="seccion" id="sec4">
+  <img src="foto3.jpg">
+  <p>Hoy cada momento contigo es mi favorito.<br>
+  Y cada despedida… la más difícil.</p>
+  <button onclick="final()">Continuar</button>
+</div>
+
+<!-- Pantalla Final -->
+<div class="seccion" id="secFinal">
+  <h2>Si aquel 7 de agosto cambió mi vida…<br>
+  quiero que este día también lo haga.</h2>
+
+  <h1 class="brillo">Liss…<br>¿Quieres ser mi San Valentín? 💘</h1>
+
+  <button onclick="acepto()">Sí, quiero 💖</button>
+  <button onclick="acepto()">Obvio sí 😌</button>
+
+  <div id="mensajeFinal" style="display:none; margin-top:30px;">
+    <h2 class="brillo">Juntos vamos a ser muy felices 🫶💘</h2>
+    <p>Gracias por existir y llegar a mi vida.</p>
+    <p><strong>— Con amor, Hernán</strong></p>
+  </div>
+</div>
+
+<script>
+function siguiente(id) {
+  document.querySelectorAll('.seccion').forEach(sec => sec.classList.remove('activa'));
+  document.getElementById(id).classList.add('activa');
+}
+
+function final() {
+  document.body.style.background = "linear-gradient(to bottom, #1e1e2f, #3a0ca3)";
+  siguiente('secFinal');
+}
+
+function acepto() {
+  document.getElementById("mensajeFinal").style.display = "block";
+  crearCorazones();
+}
+
+function crearCorazones() {
+  for (let i = 0; i < 25; i++) {
+    let corazon = document.createElement("div");
+    corazon.className = "corazon";
+    corazon.innerHTML = "💗";
+    corazon.style.left = Math.random() * 100 + "vw";
+    corazon.style.animationDuration = (Math.random() * 3 + 2) + "s";
+    document.body.appendChild(corazon);
+  }
+}
+</script>
+
+</body>
+</html>
